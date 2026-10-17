@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/css/style.css">
+    <title>CAMPUSGEAR | Katalog Peralatan</title>
+  </head>
+  <body>
+    <!--Header & Navigasi -->
+    <header>
+      <div class="header-container">
+        <a href="index.html" class="brand-logo">
+          <!-- Pakai favicon SVG sebagai ikon logo -->
+          <img src="/favicon.svg" alt="Logo CAMPUSGEAR" class="logo-icon-img" width="28" height="28">
+          <span class="logo-text">
+            <span class="brand-campus">CAMPUS</span><span class="brand-gear">GEAR</span>
+          </span>
+        </a>
+
+        <nav>
+          <a href="index.html" class="nav-link active">Katalog</a>
+          <a href="peminjaman.html" class="nav-link">Peminjaman</a>
+          <a href="riwayat.html" class="nav-link">Riwayat</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="main-container">
+      <section class="catalog-section">
+
+        <!-- Header Judul -->
+        <div class="section-header">
+          <h1>Katalog Peralatan</h1>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Sidebar Filter Kategori & Sort -->
+          <aside class="filter-sidebar">
+            <div class="filter-group">
+
+              <label for="category-select" class="filter-label">
+                <i data-lucide="folder"></i> Kategori
+              </label>
+
+              <select id="category-select" class="form-control">
+                <option value="all">Semua</option>
+                <option value="Audio">Audio</option>
+                <option value="Fotografi">Fotografi</option>
+                <option value="Videografi">Videografi</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Jaringan">Jaringan</option>
+                <option value="Aksesori">Aksesori</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sort-select" class="filter-label">
+                <i data-lucide="arrow-down-up"></i> Urutkan
+              </label>
+              <select id="sort-select" class="form-control">
+                <option value="az">A-Z</option>
+                <option value="za">Z-A</option>
+              </select>
+            </div>
+
+            <div class="filter-group checkbox-group">
+              <input type="checkbox" id="stock-checkbox">
+              <label for="stock-checkbox">Hanya Stok Tersedia</label>
+            </div>
+          </aside>
+
+          <!-- Area Katalog Utama (Search Bar + Counter + Grid) -->
+          <section class="catalog-content">
+            <!-- Toolbar Search Bar & Counter -->
+            <div class="catalog-toolbar">
+              <div class="search-box">
+                <span class="search-icon"><i data-lucide="search"></i></span>
+                <input type="text" id="search-input" class="search-input" placeholder="Cari peralatan...">
+              </div>
+              <span id="equipment-count" class="count-text">0 peralatan</span>
+            </div>
+
+            <!-- Catalog Grid Container -->
+            <div id="catalog-grid" class="catalog-grid">
+              <!-- Kartu peralatan dan tampilan kosong dibuat secara dinamis oleh dom.js -->
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Footer -->
+    <footer>
+      <div class="footer-container">
+        <p>&copy; 2026 CampusGear. Dibuat oleh Arya Dzikra Avicenna.</p>
+      </div>
+    </footer>
+
+    <!-- Script ES6 Module Entry Point -->
+    <script type="module" src="./src/js/app.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
