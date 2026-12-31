@@ -2,9 +2,9 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/style.css" />
     <title>CAMPUSGEAR | Form Peminjaman</title>
   </head>
   <body>
@@ -13,9 +13,16 @@
       <div class="header-container">
         <a href="index.html" class="brand-logo">
           <!-- Pakai favicon SVG sebagai ikon logo -->
-          <img src="/favicon.svg" alt="Logo CAMPUSGEAR" class="logo-icon-img" width="28" height="28">
+          <img
+            src="./public/favicon.svg"
+            alt="Logo CAMPUSGEAR"
+            class="logo-icon-img"
+            width="28"
+            height="28"
+          />
           <span class="logo-text">
-            <span class="brand-campus">CAMPUS</span><span class="brand-gear">GEAR </span>
+            <span class="brand-campus">CAMPUS</span
+            ><span class="brand-gear">GEAR </span>
           </span>
         </a>
 
@@ -35,42 +42,51 @@
         </div>
 
         <div class="form-card">
-          <div id="feedback-message" class="feedback-message" style="display: none;"></div>
+          <div
+            id="feedback-message"
+            class="feedback-message"
+            style="display: none"
+          ></div>
 
           <form id="loan-form" novalidate>
             <!-- Input NIM -->
             <div class="form-group">
               <label for="nim-input" class="form-label">
-                <i data-lucide="id-card"></i> NIM Mahasiswa <span class="required">*</span>
+                <i data-lucide="id-card"></i> NIM Mahasiswa
+                <span class="required">*</span>
               </label>
-              <input 
-                type="text" 
-                id="nim-input" 
-                class="form-control" 
-                placeholder="Masukkan NIM (8 - 12 digit, contoh: 2025071003)" 
+              <input
+                type="text"
+                id="nim-input"
+                class="form-control"
+                placeholder="Masukkan NIM (8 - 12 digit, contoh: 2025071003)"
                 required
+              />
+              <span class="form-help"
+                >Minimal 8 digit dan maksimal 12 digit angka.</span
               >
-              <span class="form-help">Minimal 8 digit dan maksimal 12 digit angka.</span>
             </div>
 
             <!-- Input Nama Mahasiswa -->
             <div class="form-group">
               <label for="name-input" class="form-label">
-                <i data-lucide="user"></i> Nama Lengkap <span class="required">*</span>
+                <i data-lucide="user"></i> Nama Lengkap
+                <span class="required">*</span>
               </label>
-              <input 
-                type="text" 
-                id="name-input" 
-                class="form-control" 
-                placeholder="Masukkan Nama Lengkap Peminjam" 
+              <input
+                type="text"
+                id="name-input"
+                class="form-control"
+                placeholder="Masukkan Nama Lengkap Peminjam"
                 required
-              >
+              />
             </div>
 
             <!-- Select Peralatan -->
             <div class="form-group">
               <label for="equipment-select" class="form-label">
-                <i data-lucide="package"></i> Pilihan Peralatan <span class="required">*</span>
+                <i data-lucide="package"></i> Pilihan Peralatan
+                <span class="required">*</span>
               </label>
               <select id="equipment-select" class="form-control" required>
                 <option value="" selected disabled>Pilih Peralatan</option>
@@ -79,8 +95,15 @@
             </div>
 
             <!-- Informasi stok peralatan terpilih -->
-            <div id="stock-info-container" class="stock-info-box" style="display: none;">
-              <span>Sisa Stok Tersedia: <strong id="stock-available-count">0</strong></span>
+            <div
+              id="stock-info-container"
+              class="stock-info-box"
+              style="display: none"
+            >
+              <span
+                >Sisa Stok Tersedia:
+                <strong id="stock-available-count">0</strong></span
+              >
             </div>
 
             <!-- Jumlah peralatan yang dipinjam -->
@@ -88,19 +111,21 @@
               <label for="quantity-input" class="form-label">
                 Jumlah Peminjaman <span class="required">*</span>
               </label>
-              <input 
-                type="number" 
-                id="quantity-input" 
-                class="form-control" 
-                placeholder="Contoh: 1" 
-                min="1" 
+              <input
+                type="number"
+                id="quantity-input"
+                class="form-control"
+                placeholder="Contoh: 1"
+                min="1"
                 required
-              >
+              />
             </div>
 
             <!-- Tombol Submit -->
             <div class="form-actions">
-              <button type="submit" class="btn-primary btn-submit">Ajukan Peminjaman</button>
+              <button type="submit" class="btn-primary btn-submit">
+                Ajukan Peminjaman
+              </button>
             </div>
           </form>
         </div>

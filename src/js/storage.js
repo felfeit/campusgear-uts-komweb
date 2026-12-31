@@ -3,20 +3,20 @@
  * @module storage
  */
 
-import { equipments } from './data.js';
+import { equipments } from "./data.js";
 
 /**
  * Key yang digunakan untuk penyimpanan data pada localStorage.
  * @enum {string}
  */
 const STORAGE_KEYS = {
-  EQUIPMENTS: 'campusgear_equipments',
-  BORROWINGS: 'campusgear_borrowings'
+  EQUIPMENTS: "campusgear_equipments",
+  BORROWINGS: "campusgear_borrowings",
 };
 
 /**
  * Mengambil data array peralatan dari localStorage.
- * 
+ *
  * @returns {import('./data.js').Equipment[]} Mengembalikan data array peralatan.
  */
 export function getEquipments() {
@@ -26,16 +26,28 @@ export function getEquipments() {
       saveEquipments(equipments);
       return equipments;
     }
-    return JSON.parse(data);
+    const parsed = JSON.parse(data);
+    let updated = false;
+    const normalized = parsed.map((item) => {
+      if (typeof item.image === "string" && item.image.startsWith("/images/")) {
+        updated = true;
+        return { ...item, image: `./public${item.image}` };
+      }
+      return item;
+    });
+    if (updated) {
+      saveEquipments(normalized);
+    }
+    return normalized;
   } catch (error) {
-    console.error('Gagal mengambil data peralatan:', error);
+    console.error("Gagal mengambil data peralatan:", error);
     return equipments;
   }
 }
 
 /**
  * Menyimpan array peralatan ke localStorage.
- * 
+ *
  * @param {import('./data.js').Equipment[]} equipments Membutuhkan array data peralatan terbaru yang akan disimpan.
  * @returns {void}
  */
@@ -43,7 +55,7 @@ export function saveEquipments(equipments) {
   try {
     localStorage.setItem(STORAGE_KEYS.EQUIPMENTS, JSON.stringify(equipments));
   } catch (error) {
-    console.error('Gagal menyimpan data peralatan:', error);
+    console.error("Gagal menyimpan data peralatan:", error);
   }
 }
 /**
@@ -68,7 +80,7 @@ export function getBorrowings() {
     const data = localStorage.getItem(STORAGE_KEYS.BORROWINGS);
     return data ? JSON.parse(data) : [];
   } catch (error) {
-    console.error('Gagal mengambil data riwayat:', error);
+    console.error("Gagal mengambil data riwayat:", error);
     return [];
   }
 }
@@ -81,11 +93,8 @@ export function getBorrowings() {
  */
 export function saveBorrowings(borrowings) {
   try {
-    localStorage.setItem(
-      STORAGE_KEYS.BORROWINGS,
-      JSON.stringify(borrowings)
-    );
+    localStorage.setItem(STORAGE_KEYS.BORROWINGS, JSON.stringify(borrowings));
   } catch (error) {
-    console.error('Gagal menyimpan data riwayat:', error);
+    console.error("Gagal menyimpan data riwayat:", error);
   }
 }

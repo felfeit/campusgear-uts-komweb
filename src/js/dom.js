@@ -1,4 +1,3 @@
-
 /**
  * @fileoverview Berfungsi untuk merender dan memperbarui tampilan pada UI.
  * @module dom
@@ -24,12 +23,13 @@ export function renderCatalog(equipments, containerElement) {
     return;
   }
 
-  containerElement.innerHTML = equipments.map((item) => {
-    const isAvailable = item.stock > 0;
-    const badgeClass = isAvailable ? 'available' : 'unavailable';
-    const badgeText = isAvailable ? 'Tersedia' : 'Habis';
+  containerElement.innerHTML = equipments
+    .map((item) => {
+      const isAvailable = item.stock > 0;
+      const badgeClass = isAvailable ? "available" : "unavailable";
+      const badgeText = isAvailable ? "Tersedia" : "Habis";
 
-    return `
+      return `
       <div class="equipment-card" data-id="${item.id}">
         <div class="equipment-image-container">
           <span class="status-badge ${badgeClass}">${badgeText}</span>
@@ -41,13 +41,14 @@ export function renderCatalog(equipments, containerElement) {
         <button
           class="btn-primary btn-pinjam"
           data-id="${item.id}"
-          ${!isAvailable ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : ''}
+          ${!isAvailable ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : ""}
         >
-          ${isAvailable ? 'Pinjam peralatan' : 'Stok habis'}
+          ${isAvailable ? "Pinjam peralatan" : "Stok habis"}
         </button>
       </div>
     `;
-  }).join('');
+    })
+    .join("");
 }
 
 /**
@@ -69,18 +70,24 @@ export function updateEquipmentsCount(count, countElement) {
  * @param {string|null} [selectedEquipmentId=null] ID peralatan terpilih.
  * @returns {void}
  */
-export function populateEquipmentDropdown(equipments, selectElement, selectedEquipmentId = null) {
+export function populateEquipmentDropdown(
+  equipments,
+  selectElement,
+  selectedEquipmentId = null,
+) {
   if (!selectElement) return;
 
-  const optionsHTML = equipments.map((item) => {
-    const isSelected = item.id === selectedEquipmentId ? 'selected' : '';
-    const isDisabled = item.stock === 0 ? 'disabled' : '';
+  const optionsHTML = equipments
+    .map((item) => {
+      const isSelected = item.id === selectedEquipmentId ? "selected" : "";
+      const isDisabled = item.stock === 0 ? "disabled" : "";
 
-    return `<option value="${item.id}" ${isSelected} ${isDisabled}>${item.name}</option>`;
-  }).join('');
+      return `<option value="${item.id}" ${isSelected} ${isDisabled}>${item.name}</option>`;
+    })
+    .join("");
 
   selectElement.innerHTML = `
-    <option value="" ${!selectedEquipmentId ? 'selected' : ''} disabled>Pilih Peralatan</option>
+    <option value="" ${!selectedEquipmentId ? "selected" : ""} disabled>Pilih Peralatan</option>
     ${optionsHTML}
   `;
 }
@@ -97,9 +104,9 @@ export function updateStockDisplay(equipment, containerElement, countElement) {
 
   if (equipment) {
     countElement.textContent = equipment.stock;
-    containerElement.style.display = 'block';
+    containerElement.style.display = "block";
   } else {
-    containerElement.style.display = 'none';
+    containerElement.style.display = "none";
   }
 }
 
@@ -110,13 +117,13 @@ export function updateStockDisplay(equipment, containerElement, countElement) {
  * @param {'error'|'success'} [type='error'] Jenis pesan.
  * @returns {void}
  */
-export function showFeedback(element, message, type = 'error') {
+export function showFeedback(element, message, type = "error") {
   if (!element) return;
 
   element.className = `feedback-message ${type}`;
   element.textContent = message;
-  element.style.display = 'block';
-  element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  element.style.display = "block";
+  element.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 /**
@@ -126,7 +133,11 @@ export function showFeedback(element, message, type = 'error') {
  * @param {import('./data.js').Equipment[]} [equipments=[]] Data peralatan untuk gambar riwayat.
  * @returns {void}
  */
-export function renderBorrowingHistory(borrowings, containerElement, equipments = []) {
+export function renderBorrowingHistory(
+  borrowings,
+  containerElement,
+  equipments = [],
+) {
   if (!containerElement) return;
 
   if (borrowings.length === 0) {
@@ -141,14 +152,17 @@ export function renderBorrowingHistory(borrowings, containerElement, equipments 
     return;
   }
 
-  const rowsHTML = borrowings.map((item) => {
-    const isBorrowed = item.status === 'Dipinjam';
-    const statusBadgeClass = isBorrowed ? 'active' : 'cancelled';
+  const rowsHTML = borrowings
+    .map((item) => {
+      const isBorrowed = item.status === "Dipinjam";
+      const statusBadgeClass = isBorrowed ? "active" : "cancelled";
 
-    const equipment = equipments.find(entry => entry.id === item.equipmentId);
-    const imageSrc = equipment ? equipment.image : '/images/Proyektor.png';
+      const equipment = equipments.find(
+        (entry) => entry.id === item.equipmentId,
+      );
+      const imageSrc = equipment ? equipment.image : "./public/images/Proyektor.png";
 
-    return `
+      return `
       <tr>
         <td>
           <span class="transaction-id">${item.id}</span>
@@ -182,14 +196,15 @@ export function renderBorrowingHistory(borrowings, containerElement, equipments 
           <button 
             class="btn-cancel" 
             data-id="${item.id}"
-            ${!isBorrowed ? 'disabled' : ''}
+            ${!isBorrowed ? "disabled" : ""}
           >
-            ${isBorrowed ? 'Batalkan peminjaman' : 'Dibatalkan'}
+            ${isBorrowed ? "Batalkan peminjaman" : "Dibatalkan"}
           </button>
         </td>
       </tr>
     `;
-  }).join('');
+    })
+    .join("");
 
   containerElement.innerHTML = `
     <div class="table-responsive">

@@ -2,9 +2,9 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/style.css" />
     <title>CAMPUSGEAR | Katalog Peralatan</title>
   </head>
   <body>
@@ -13,9 +13,16 @@
       <div class="header-container">
         <a href="index.html" class="brand-logo">
           <!-- Pakai favicon SVG sebagai ikon logo -->
-          <img src="/favicon.svg" alt="Logo CAMPUSGEAR" class="logo-icon-img" width="28" height="28">
+          <img
+            src="./public/favicon.svg"
+            alt="Logo CAMPUSGEAR"
+            class="logo-icon-img"
+            width="28"
+            height="28"
+          />
           <span class="logo-text">
-            <span class="brand-campus">CAMPUS</span><span class="brand-gear">GEAR</span>
+            <span class="brand-campus">CAMPUS</span
+            ><span class="brand-gear">GEAR</span>
           </span>
         </a>
 
@@ -30,7 +37,6 @@
     <!-- Konten Utama -->
     <main class="main-container">
       <section class="catalog-section">
-
         <!-- Header Judul -->
         <div class="section-header">
           <h1>Katalog Peralatan</h1>
@@ -40,7 +46,6 @@
           <!-- Sidebar Filter Kategori & Sort -->
           <aside class="filter-sidebar">
             <div class="filter-group">
-
               <label for="category-select" class="filter-label">
                 <i data-lucide="folder"></i> Kategori
               </label>
@@ -67,7 +72,7 @@
             </div>
 
             <div class="filter-group checkbox-group">
-              <input type="checkbox" id="stock-checkbox">
+              <input type="checkbox" id="stock-checkbox" />
               <label for="stock-checkbox">Hanya Stok Tersedia</label>
             </div>
           </aside>
@@ -78,7 +83,12 @@
             <div class="catalog-toolbar">
               <div class="search-box">
                 <span class="search-icon"><i data-lucide="search"></i></span>
-                <input type="text" id="search-input" class="search-input" placeholder="Cari peralatan...">
+                <input
+                  type="text"
+                  id="search-input"
+                  class="search-input"
+                  placeholder="Cari peralatan..."
+                />
               </div>
               <span id="equipment-count" class="count-text">0 peralatan</span>
             </div>

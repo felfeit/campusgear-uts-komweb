@@ -2,9 +2,9 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/style.css" />
     <title>CAMPUSGEAR | Riwayat Peminjaman</title>
   </head>
   <body>
@@ -13,9 +13,16 @@
       <div class="header-container">
         <a href="index.html" class="brand-logo">
           <!-- Pakai favicon SVG sebagai ikon logo -->
-          <img src="favicon.svg" alt="Logo CAMPUSGEAR" class="logo-icon-img" width="28" height="28">
+          <img
+            src="./public/favicon.svg"
+            alt="Logo CAMPUSGEAR"
+            class="logo-icon-img"
+            width="28"
+            height="28"
+          />
           <span class="logo-text">
-            <span class="brand-campus">CAMPUS</span><span class="brand-gear">GEAR</span>
+            <span class="brand-campus">CAMPUS</span
+            ><span class="brand-gear">GEAR</span>
           </span>
         </a>
 
@@ -36,7 +43,11 @@
         </div>
 
         <!-- Banner Notifikasi / Feedback Message -->
-        <div id="feedback-message" class="feedback-message" style="display: none;"></div>
+        <div
+          id="feedback-message"
+          class="feedback-message"
+          style="display: none"
+        ></div>
 
         <!-- Wadah Tabel Riwayat Peminjaman -->
         <div id="borrowings-container" class="table-card">

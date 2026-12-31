@@ -14,8 +14,8 @@
  */
 
 /**
- * Daftar 9 peralatan 
- * 
+ * Daftar 9 peralatan
+ *
  * @type {Equipment[]}
  */
 export const equipments = [
@@ -25,7 +25,7 @@ export const equipments = [
     category: "Elektronik",
     stock: 3,
     status: "Tersedia",
-    image: "/images/Proyektor.png"
+    image: "./public/images/Proyektor.png",
   },
   {
     id: "CAM-01",
@@ -33,7 +33,7 @@ export const equipments = [
     category: "Fotografi",
     stock: 2,
     status: "Tersedia",
-    image: "/images/Kamera.png"
+    image: "./public/images/Kamera.png",
   },
   {
     id: "RTR-01",
@@ -41,7 +41,7 @@ export const equipments = [
     category: "Jaringan",
     stock: 3,
     status: "Tersedia",
-    image: "/images/Router.png"
+    image: "./public/images/Router.png",
   },
   {
     id: "MLT-01",
@@ -49,7 +49,7 @@ export const equipments = [
     category: "Elektronik",
     stock: 4,
     status: "Tersedia",
-    image: "/images/Multimeter.png"
+    image: "./public/images/Multimeter.png",
   },
   {
     id: "TRP-01",
@@ -57,7 +57,7 @@ export const equipments = [
     category: "Aksesori",
     stock: 5,
     status: "Tersedia",
-    image: "/images/Tripod.png"
+    image: "./public/images/Tripod.png",
   },
   {
     id: "SPK-01",
@@ -65,7 +65,7 @@ export const equipments = [
     category: "Audio",
     stock: 2,
     status: "Tersedia",
-    image: "/images/Speaker.png"
+    image: "./public/images/Speaker.png",
   },
   {
     id: "003-01",
@@ -73,7 +73,7 @@ export const equipments = [
     category: "Audio",
     stock: 4,
     status: "Tersedia",
-    image: "/images/Microphone Wireless.png"
+    image: "./public/images/Microphone Wireless.png",
   },
   {
     id: "003-02",
@@ -81,7 +81,7 @@ export const equipments = [
     category: "Fotografi",
     stock: 5,
     status: "Tersedia",
-    image: "/images/Softbox Lighting.png"
+    image: "./public/images/Softbox Lighting.png",
   },
   {
     id: "003-03",
@@ -89,6 +89,6 @@ export const equipments = [
     category: "Videografi",
     stock: 6,
     status: "Tersedia",
-    image: "/images/Gimbal Stabilizer.png"
-  }
+    image: "./public/images/Gimbal Stabilizer.png",
+  },
 ];

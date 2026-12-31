@@ -1,25 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 
 :root {
   /* Color Scheme */
-  --color-primary: #C83226;
-  --color-primary-hover: #A8251B;
+  --color-primary: #c83226;
+  --color-primary-hover: #a8251b;
   --color-text-dark: #111111;
   --color-text-muted: #666666;
-  --color-bg-light: #F8F9FA;
-  --color-card-bg: #FFFFFF;
-  --color-border: #E5E7EB;
-  --color-input-bg: #F3F4F6;
-  
+  --color-bg-light: #f8f9fa;
+  --color-card-bg: #ffffff;
+  --color-border: #e5e7eb;
+  --color-input-bg: #f3f4f6;
+
   /* Status Badges */
-  --badge-available-bg: #E6F4EA;
+  --badge-available-bg: #e6f4ea;
   --badge-available-text: #137333;
-  --badge-unavailable-bg: #FCE8E6;
-  --badge-unavailable-text: #C5221F;
+  --badge-unavailable-bg: #fce8e6;
+  --badge-unavailable-text: #c5221f;
 
   /* Typography */
-  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  
+  --font-main:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
   /* Radius Sizes */
   --radius-pill: 999px;
   --radius-sm: 8px;
@@ -59,9 +60,8 @@ nav {
   gap: 1.75rem;
 }
 
-
 footer {
-  margin-top: auto; 
+  margin-top: auto;
   border-top: 1px solid var(--color-border);
   background-color: #ffffff;
   padding: 1.5rem 0;
@@ -85,8 +85,6 @@ footer p {
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
-
-
 
 .header-container {
   max-width: 1200px;
@@ -115,7 +113,8 @@ footer p {
   transition: color 0.2s;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -203,7 +202,7 @@ footer p {
 }
 
 .form-control {
-  padding: 0.7rem 0.9rem; 
+  padding: 0.7rem 0.9rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font-family: inherit;
@@ -647,7 +646,7 @@ footer p {
     align-items: flex-start;
     gap: 1rem;
   }
-  
+
   .catalog-layout {
     grid-template-columns: 1fr;
   }
@@ -658,7 +657,8 @@ footer p {
 }
 
 @media screen and (max-width: 600px) {
-  html, body {
+  html,
+  body {
     overflow-x: hidden;
   }
 

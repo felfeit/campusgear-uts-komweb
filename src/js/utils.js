@@ -1,4 +1,3 @@
-
 /**
  * @fileoverview Function-function untuk filter, sorting, dan validasi peminjaman.
  * @module utils
@@ -18,10 +17,15 @@
  * @param {FilterOptions} options  Kriteria penyaringan.
  * @returns {import('./data.js').Equipment[]} Daftar peralatan hasil filter.
  */
-export function filterEquipments(equipments, { query = '', category = 'all', onlyInStock = false }) {
+export function filterEquipments(
+  equipments,
+  { query = "", category = "all", onlyInStock = false },
+) {
   return equipments.filter((item) => {
-    const matchSearch = item.name.toLowerCase().includes(query.trim().toLowerCase());
-    const matchCategory = category === 'all' || item.category === category;
+    const matchSearch = item.name
+      .toLowerCase()
+      .includes(query.trim().toLowerCase());
+    const matchCategory = category === "all" || item.category === category;
     const matchStock = !onlyInStock || item.stock > 0;
 
     return matchSearch && matchCategory && matchStock;
@@ -34,10 +38,10 @@ export function filterEquipments(equipments, { query = '', category = 'all', onl
  * @param {'az' | 'za'} [sortBy='az']  Urutan A-Z atau Z-A.
  * @returns {import('./data.js').Equipment[]} Daftar peralatan terurut.
  */
-export function sortEquipments(equipments, sortBy = 'az') {
+export function sortEquipments(equipments, sortBy = "az") {
   return [...equipments].sort((a, b) => {
-    if (sortBy === 'az') return a.name.localeCompare(b.name);
-    if (sortBy === 'za') return b.name.localeCompare(a.name);
+    if (sortBy === "az") return a.name.localeCompare(b.name);
+    if (sortBy === "za") return b.name.localeCompare(a.name);
     return 0;
   });
 }
@@ -60,5 +64,10 @@ export function validateNIM(nim) {
  */
 export function validateQuantity(quantity, maxStock) {
   const amount = Number(quantity);
-  return Number.isFinite(amount) && Number.isInteger(amount) && amount > 0 && amount <= maxStock;
+  return (
+    Number.isFinite(amount) &&
+    Number.isInteger(amount) &&
+    amount > 0 &&
+    amount <= maxStock
+  );
 }
